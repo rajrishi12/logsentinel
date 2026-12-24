@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "config": {
+    "window_minutes": 10,
+    "failure_threshold": 5,
+    "spray_threshold": 4,
+    "denial_threshold": 3
+  },
+  "period": {
+    "start": "2026-01-01T09:00:00Z",
+    "end": "2026-01-01T09:30:00Z"
+  },
+  "event_types": {
+    "access_denied": 3,
+    "login_failure": 9,
+    "login_success": 1,
+    "request_ok": 1
+  },
+  "alert_count": 4,
+  "alerts_omitted": 0,
+  "rule_counts": {
+    "password_spray_signal": 1,
+    "repeated_denials": 1,
+    "repeated_failures": 1,
+    "success_after_failures": 1
+  },
+  "alerts": [
+    {
+      "rule": "repeated_failures",
+      "severity": "medium",
+      "observed_at": "2026-01-01T09:04:00Z",
+      "source": "src-1",
+      "account": "acct-1",
+      "count": 5,
+      "window_minutes": 10,
+      "mitigation": "Review authentication records; evaluate MFA, throttling, and account lockout policies."
+    },
+    {
+      "rule": "success_after_failures",
+      "severity": "high",
+      "observed_at": "2026-01-01T09:05:00Z",
+      "source": "src-1",
+      "account": "acct-1",
+      "count": 5,
+      "window_minutes": 10,
+      "mitigation": "Verify the login with the account owner; review session history and consider revoking suspicious sessions."
+    },
+    {
+      "rule": "password_spray_signal",
+      "severity": "high",
+      "observed_at": "2026-01-01T09:13:00Z",
+      "source": "src-2",
+      "account": null,
+      "count": 4,
+      "window_minutes": 10,
+      "mitigation": "Check for shared gateways and legitimate activity; investigate affected accounts and apply rate controls."
+    },
+    {
+      "rule": "repeated_denials",
+      "severity": "medium",
+      "observed_at": "2026-01-01T09:22:00Z",
+      "source": "src-3",
+      "account": "acct-5",
+      "count": 3,
+      "window_minutes": 10,
+      "mitigation": "Inspect authorization decisions, role assignments, and access-control tests; confirm least privilege."
+    }
+  ],
+  "input": {
+    "rows": 17,
+    "valid_rows": 14,
+    "blank_rows": 1,
+    "rejected_rows": 2,
+    "rejection_reasons": {
+      "invalid_json": 1,
+      "missing_required_field": 1
+    },
+    "issue_examples": [
+      {
+        "line": 15,
+        "reason": "missing_required_field"
+      },
+      {
+        "line": 16,
+        "reason": "invalid_json"
+      }
+    ]
+  }
+}
